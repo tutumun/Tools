@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yt-dlp ダウンローダー</title>
+  <link rel="stylesheet" href="download.css">
+  <script type="module" src="download.js"></script>
+</head>
+<body>
+  <header><h1>動画を保存</h1></header>
+  <main>
+    <section aria-labelledby="source-heading">
+      <div class="section-heading">
+        <h2 id="source-heading">動画の候補</h2>
+        <button id="scan" type="button" class="quiet">再検出</button>
+      </div>
+      <p id="scan-status" class="hint scan-status" role="status">検出しています…</p>
+      <ul id="candidates" class="candidates" aria-label="動画の候補" hidden></ul>
+      <form id="download">
+        <label for="url">ダウンロードする URL</label>
+        <input id="url" type="url" inputmode="url" spellcheck="false" placeholder="https://…" required>
+        <label id="x-login-option" class="checkbox" hidden>
+          <input id="x-login" type="checkbox"> X のログイン状態を使う
+        </label>
+        <button id="x-permission" type="button" class="quiet permission" hidden>X のログイン情報へのアクセスを許可</button>
+        <div class="quality">
+          <label for="quality">画質</label>
+          <select id="quality" disabled>
+            <option value="">最高画質（自動）</option>
+          </select>
+          <button id="inspect-quality" type="button" class="quiet" disabled>画質を取得</button>
+        </div>
+        <p id="quality-status" role="status" class="hint feedback" hidden></p>
+        <button id="start" type="submit" class="primary">ダウンロード</button>
+        <p id="request-status" role="status" class="hint feedback" hidden></p>
+      </form>
+    </section>
+
+    <details class="settings">
+      <summary>保存先の設定</summary>
+      <div class="folder-settings">
+        <p id="folder" class="folder-path">Windows のダウンロード フォルダー</p>
+        <div class="folder-actions">
+          <button id="pick-folder" type="button" class="quiet">フォルダーを選ぶ</button>
+          <button id="reset-folder" type="button" class="quiet" disabled>既定に戻す</button>
+        </div>
+        <p id="settings-status" class="hint feedback" role="status" hidden></p>
+      </div>
+    </details>
+
+    <p id="host-status" class="hint error host-status" role="status" hidden></p>
+
+    <section id="activity" class="activity" aria-labelledby="activity-heading" hidden>
+      <div class="section-heading">
+        <h2 id="activity-heading">ダウンロード状況</h2>
+        <button id="clear-jobs" type="button" class="quiet icon-button" aria-label="完了・失敗のメッセージを消す"
+          title="完了・失敗のメッセージを消す" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>
+          </svg>
+        </button>
+      </div>
+      <p id="activity-status" class="hint activity-status" role="status" hidden></p>
+      <ul id="jobs" class="jobs" aria-label="ダウンロード状況"></ul>
+    </section>
+  </main>
+</body>
+</html>

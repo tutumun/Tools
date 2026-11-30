@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "yt-dlp ダウンローダー",
+  "version": "0.0.1",
+  "description": "ページから動画の候補を検出し、ローカルの yt-dlp で保存します。",
+  "minimum_chrome_version": "105",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsjA716lRo7zcWFz/jSdlqb0+yHMV8fG4ibfq5qaSsZ1h+X3e/vZHxMyU4ahRW/TEzH5Cv/RqDazr+B0+drv7LGB5FhJW8eBNSrBrG1UaNiCyXNHTK3mJ9C9/22r8GNU3NROpYXfpRXjmHUJB9Hl3v20ma9/wYj4mnq3YpBlHhLndAOvYc05qxTaP8UWooFh4g/hv38mpGt3euKRVAzshI56tGQINt/s4eClOwWNbZuJ7MoyiF3jhoTQUfOJZNL7fBssJd1aVxXT0JyNoT528/SEsMQhlX4Q0PRQvDWE7rMIoeBmnwsLuU7AzmgfSz9L2k33JccS9UGNKSuJ2M6RhEwIDAQAB",
+  "permissions": ["activeTab", "scripting", "storage", "nativeMessaging"],
+  "optional_permissions": ["cookies"],
+  "optional_host_permissions": ["https://x.com/*", "https://api.x.com/*"],
+  "action": { "default_title": "動画を検出して保存", "default_popup": "download.html" },
+  "background": { "service_worker": "background.js", "type": "module" }
+}

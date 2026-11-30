@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "yt-dlp ダウンローダー",
+  "version": "0.0.1",
+  "description": "ページから動画の候補を検出し、ローカルの yt-dlp で保存します。",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-dlp-frontend@local.tools",
+      "strict_min_version": "121.0"
+    }
+  },
+  "permissions": ["activeTab", "scripting", "storage", "nativeMessaging"],
+  "optional_permissions": ["cookies", "https://x.com/*", "https://api.x.com/*"],
+  "action": { "default_title": "動画を検出して保存", "default_popup": "download.html" },
+  "background": { "scripts": ["background.js"], "type": "module" }
+}
