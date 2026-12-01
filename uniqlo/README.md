@@ -1,8 +1,25 @@
-# ユニクロ MEN期間限定ページ すっきり表示
+# 売り場フィルター
+
+ユニクロ公式サイトの日本語版・英語版と、GU公式サイトの日本語版に対応するChrome・Firefox拡張機能です。MENページではWOMEN表記、WOMENページではMEN表記の商品を非表示にします。期間限定価格、値下げ、カテゴリ、特集など、URLからMEN・WOMENのどちらかを判別できるページが対象です。男女兼用・ユニセックスの商品も、カードの先頭にあるMEN・WOMEN表記で判定します。
+
+## 拡張機能の入れ方
+
+- **Chrome**で `chrome://extensions` を開き、デベロッパー モードを有効にして「パッケージ化されていない拡張機能を読み込む」から `uniqlo/extension` フォルダを選びます。[Chrome公式手順](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
+- **Firefox 140以降**で `about:debugging#/runtime/this-firefox` を開き、「一時的なアドオンを読み込む」から [manifest.json](extension/manifest.json) を選びます。一時インストールはFirefoxを再起動すると解除されます。[Firefox公式手順](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/)
+
+導入後、すでに開いている対象ページを再読み込みします。Tampermonkey版から切り替える場合は、旧スクリプトを無効にしてから再読み込みしてください。
+
+## 使い方
+
+拡張機能のアイコンを開くと「有効にする」のチェックボックスが表示されます。初期状態は有効です。チェックを外すと、すでに開いているページも元の表示に戻ります。
+
+商品が追加で読み込まれると、一覧を再判定します。35件のうち2件を非表示にした場合、日本語版では `33件 (消した数2件)`、英語版では `Results: 33 items (2 hidden)` と表示します。ユニクロ日本語版のMEN期間限定価格ページでは「待望の特別価格」枠も非表示にします。
+
+## 旧Tampermonkey版
 
 `UniqloMenCleanView.user.js` はTampermonkey用のユーザースクリプトです。
 
-## 使い方
+### 旧版の使い方
 
 1. ブラウザーのTampermonkeyで「新規スクリプトを追加」を開く。
 2. 初期コードをすべて削除し、`UniqloMenCleanView.user.js` の内容を貼り付けて保存する。

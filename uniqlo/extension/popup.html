@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <title>売り場フィルター</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            min-inline-size: 180px;
+            margin: 12px 16px;
+            background: Canvas;
+            color: CanvasText;
+            font: 14px/1.5 system-ui, sans-serif;
+        }
+
+        h1 {
+            margin: 0;
+            padding-block-end: 8px;
+            border-block-end: 1px solid color-mix(in srgb, CanvasText 20%, Canvas);
+            font-size: 16px;
+            font-weight: 650;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-block-size: 44px;
+        }
+
+        input {
+            margin: 0;
+            inline-size: 16px;
+            block-size: 16px;
+        }
+
+        #status {
+            margin: 0 0 8px;
+        }
+
+        footer {
+            color: GrayText;
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+    <script src="popup.js" defer></script>
+</head>
+<body>
+    <h1>売り場フィルター</h1>
+    <label><input id="enabled" type="checkbox" disabled> 有効にする</label>
+    <p id="status" role="status" hidden></p>
+    <footer id="version"></footer>
+</body>
+</html>

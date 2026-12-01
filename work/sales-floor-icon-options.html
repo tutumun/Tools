@@ -1,0 +1,73 @@
+<section id="sales-floor-icon-options" aria-label="売り場フィルターのアイコン候補">
+  <style>
+    #sales-floor-icon-options {
+      --tile: light-dark(#17655d, #226f66);
+      --mark: light-dark(#ffffff, #ffffff);
+      color: var(--foreground);
+      color-scheme: light dark;
+    }
+    #sales-floor-icon-options table {
+      width: 100%;
+      max-width: 480px;
+      border-collapse: collapse;
+    }
+    #sales-floor-icon-options th,
+    #sales-floor-icon-options td {
+      padding: 8px 0;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+    }
+    #sales-floor-icon-options th {
+      font-weight: 500;
+    }
+    #sales-floor-icon-options thead th:not(:first-child),
+    #sales-floor-icon-options td {
+      text-align: center;
+      width: 25%;
+    }
+    #sales-floor-icon-options .icon {
+      display: inline-grid;
+      place-items: center;
+      vertical-align: middle;
+      width: var(--size);
+      height: var(--size);
+      border-radius: calc(var(--size) * .23);
+      color: var(--mark);
+      background: var(--tile);
+    }
+    #sales-floor-icon-options .large { --size: 40px; }
+    #sales-floor-icon-options .small { --size: 16px; }
+    #sales-floor-icon-options .icon svg {
+      width: 75%;
+      height: 75%;
+      stroke-width: 2.6;
+    }
+  </style>
+  <table>
+    <thead>
+      <tr><th scope="col">候補</th><th scope="col">拡大</th><th scope="col">16 px</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">絞り込みリスト</th>
+        <td><span class="icon large" aria-hidden="true"><i data-lucide="list-filter"></i></span></td>
+        <td><span class="icon small" aria-hidden="true"><i data-lucide="list-filter"></i></span></td>
+      </tr>
+      <tr>
+        <th scope="row">Tシャツ</th>
+        <td><span class="icon large" aria-hidden="true"><i data-lucide="shirt"></i></span></td>
+        <td><span class="icon small" aria-hidden="true"><i data-lucide="shirt"></i></span></td>
+      </tr>
+      <tr>
+        <th scope="row">じょうご</th>
+        <td><span class="icon large" aria-hidden="true"><i data-lucide="filter"></i></span></td>
+        <td><span class="icon small" aria-hidden="true"><i data-lucide="filter"></i></span></td>
+      </tr>
+      <tr>
+        <th scope="row">チェック付きリスト</th>
+        <td><span class="icon large" aria-hidden="true"><i data-lucide="list-checks"></i></span></td>
+        <td><span class="icon small" aria-hidden="true"><i data-lucide="list-checks"></i></span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>

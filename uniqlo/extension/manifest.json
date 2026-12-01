@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "売り場フィルター",
+    "version": "0.0.3",
+    "description": "ユニクロ・GUの商品一覧を、表示中の売り場に合わせて絞り込みます。",
+    "permissions": ["storage"],
+    "icons": {
+        "16": "icons/shirt-16.png",
+        "32": "icons/shirt-32.png",
+        "48": "icons/shirt-48.png",
+        "128": "icons/shirt-128.png"
+    },
+    "action": {
+        "default_icon": {
+            "16": "icons/shirt-16.png",
+            "32": "icons/shirt-32.png"
+        },
+        "default_popup": "popup.html"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.uniqlo.com/jp/ja/*",
+                "https://www.uniqlo.com/*/en/*",
+                "https://www.gu-global.com/jp/ja/*"
+            ],
+            "css": ["content.css"],
+            "js": ["content.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "limited-offers-clean-view@tools.local",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
+        }
+    }
+}
